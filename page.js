@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from "react";
 
 export default function HomePage() {
@@ -32,7 +33,6 @@ export default function HomePage() {
 
     let embedUrl = form.playlist;
 
-    // Fix Spotify link formats
     if (embedUrl.includes("spotify.com/playlist")) {
       const idMatch = embedUrl.match(/playlist\/([a-zA-Z0-9]+)/);
       if (idMatch) {
@@ -54,7 +54,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-100 text-gray-900">
-      {/* Header */}
       <header className="bg-black text-white p-4 flex justify-between items-center">
         <h1 className="text-2xl font-bold">VibeVenue</h1>
         <input
@@ -66,7 +65,6 @@ export default function HomePage() {
         />
       </header>
 
-      {/* Hero Section */}
       <section className="p-10 text-center">
         <h2 className="text-4xl font-bold mb-4">
           Find the Sound of Your Favorite Spots
@@ -76,7 +74,6 @@ export default function HomePage() {
         </p>
       </section>
 
-      {/* Submission Form */}
       <section className="p-6 max-w-xl mx-auto">
         <h3 className="text-2xl font-semibold mb-4">Submit a Playlist</h3>
         <form onSubmit={handleSubmit} className="space-y-3">
@@ -107,7 +104,6 @@ export default function HomePage() {
         </form>
       </section>
 
-      {/* Venue Results */}
       <section className="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
         {filteredVenues.map((venue, index) => (
           <div
@@ -122,19 +118,17 @@ export default function HomePage() {
               width="100%"
               height="80"
               allow="encrypted-media"
-            ></iframe>
+            />
           </div>
         ))}
       </section>
 
-      {/* AdSense Section */}
       <section className="p-6">
         <div className="bg-gray-300 h-24 flex items-center justify-center rounded">
           Replace this with Google AdSense code
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="bg-black text-white text-center p-4 mt-10">
         © 2026 VibeVenue
       </footer>
